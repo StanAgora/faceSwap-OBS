@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Face Swap Live Demo -- Agora</title>
+  <link rel="stylesheet" href="../assets/bootstrap.min.css">
+  <link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+
+  <div class="container-fluid">
+    <!-- 2x2 Grid Layout -->
+    <div class="row" style="margin-bottom: 20px;">
+      <!-- Face Swap UID=2 Controls -->
+      <div class="col-12">
+        <div class="card" style="height: 100%;">
+          <div class="card-header">
+            <h5 class="card-title">
+              <img src="../assets/agora.png" alt="Agora" class="agora-logo">
+              Face Swap Demo
+            </h5>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <div class="controls-block host-controls">
+              <form id="join-form" name="join-form" class="host-form">
+                <div class="host-row rtmp-info">
+                  <span class="form-text">Step 1: USE OBS to stream to following RTMP Server Address</span>
+                </div>
+                <div class="host-row rtmp-info">
+                  <span class="form-text">RTMP Server Address: rtmp://rtls-ingress-prod-ap.agoramdn.com/live</span>
+                </div>
+                <div class="host-row rtmp-info">
+                  <span class="form-text">Stream Key: {{ obs_stream_key }}</span>
+                </div>
+                <div class="host-row rtmp-info">
+                  <span class="form-text">Step 2: join Channel "OBS" and Select UID "1" as Host</span>
+                </div>
+                <div class="host-row rtmp-info">
+                  <span class="form-text">Step 3: Click "Start Face Swap" button to apply the default face picture</span>
+                </div>
+                <div class="host-row">
+                  <label for="channel" class="form-label channel-label">Channel</label>
+                  <input id="channel" type="text" class="form-control channel-input" placeholder="enter channel name" value="OBS" required>
+                  <div class="button-group">
+                    <button id="join" type="submit" class="btn btn-primary btn-sm me-2">Join</button>
+                    <button id="leave" type="button" class="btn btn-secondary btn-sm" disabled>Leave</button>
+                  </div>
+                  <label for="host-uid" class="form-label channel-label">Host UID</label>
+                  <select id="host-uid" class="form-select host-uid-select">
+                    <option value="" selected>Select host UID</option>
+                  </select>
+                </div>
+              </form>
+            </div>
+
+            <div class="controls-block">
+              <div class="mb-3 face-input-row">
+                <div class="file-input-group">
+                  <input id="face-image-2" type="file" class="file-input" accept="image/*">
+                  <label for="face-image-2" class="file-input-button btn btn-outline-light btn-sm">Choose a Face Picture</label>
+                  <span class="file-input-text" data-default-text="No file chosen">No file chosen</span>
+                </div>
+              </div>
+
+              <div class="button-group mb-3">
+                <button id="start-faceswap-2" type="button" class="btn btn-primary btn-sm me-2" disabled>Start Face Swap</button>
+                <button id="upload-face-2" type="button" class="btn btn-success btn-sm me-2" disabled>Upload Face</button>
+                <button id="stop-faceswap-2" type="button" class="btn btn-danger btn-sm" disabled>Stop Face Swap</button>
+              </div>
+            </div>
+
+            <!-- Face Swap Video -->
+            <div class="mb-3 video-section">
+              <div class="video-header">
+                <span id="faceswap-label-2" class="faceswap-label"></span>
+                <h6>Face Swap Video</h6>
+                <div id="faceswap-status-2" class="alert alert-info faceswap-status-inline" style="display: none;">
+                  <small>Face swap status will appear here</small>
+                </div>
+              </div>
+              <div id="faceswap-playerlist-2" class="faceswap-playerlist">
+                <div id="host-preview-wrapper" style="display: none;">
+                  <p class="player-name">host</p>
+                  <div id="host-preview-player" class="player"></div>
+                </div>
+                <div class="faceswap-placeholder">No video yet</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="default-face-preview floating">
+      <img src="../assets/jisoo.jpg" alt="Default face" class="default-face-image">
+    </div>
+
+  </div>
+
+  
+  <script src="../assets/jquery-3.4.1.min.js"></script>
+  <script src="../assets/bootstrap.bundle.min.js"></script>
+  <script src="https://download.agora.io/sdk/release/AgoraRTC_N.js"></script>
+  <script src="./basicLive.js"></script>
+
+</body>
+
+</html>
+ 

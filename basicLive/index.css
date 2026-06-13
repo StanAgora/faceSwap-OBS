@@ -1,0 +1,434 @@
+/* Dark-Gray Theme */
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #000;
+  color: #e0e0e0;
+  overflow: hidden;
+}
+
+a {
+  color: #8ab4f8;
+}
+
+/* Keep content fully visible within viewport width */
+.container-fluid {
+  max-width: min(100%, 110vh);
+  margin: 0 auto;
+  padding: 8px 12px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Make two rows fill the viewport height */
+.container-fluid > .row {
+  flex: 1;
+  align-items: stretch;
+  margin-bottom: 8px !important;
+}
+
+.container-fluid > .row > [class*="col-"] {
+  display: flex;
+}
+
+.card {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.faceswap-playerlist {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.faceswap-playerlist > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.faceswap-playerlist .player {
+  flex: 1;
+}
+
+/* Compact top controls, keep video heights aligned */
+.controls-block {
+  flex: 0 0 auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.host-controls {
+  padding-top: 2px;
+}
+
+.host-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.host-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.channel-label {
+  font-size: 14px;
+  line-height: 1;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.host-row .form-label {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.host-row .form-control,
+.host-row .btn {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.channel-input {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+.host-uid-select {
+  flex: 0 0 20%;
+  max-width: 20%;
+}
+
+.default-face-preview {
+  display: flex;
+  align-items: center;
+}
+
+.default-face-preview.floating {
+  position: absolute;
+  top: 64px;
+  right: 24px;
+  z-index: 20;
+}
+
+.default-face-image {
+  height: 200px;
+  width: auto;
+  border-radius: 4px;
+  border: 1px solid #3a3a3a;
+  object-fit: cover;
+}
+
+.host-row .button-group .btn {
+  min-width: 72px;
+  padding: 4px 12px;
+}
+
+.host-row .button-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.host-help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+/* Form styling */
+.join-info-text {
+  margin-bottom: 2px;
+}
+
+.player {
+  background-color: #000;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  position: relative;
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+/* Fallback for browsers that don't support aspect-ratio */
+@supports not (aspect-ratio: 16 / 9) {
+  .player {
+    padding-top: 56.25%; /* 9/16 * 100% = 56.25% for 16:9 ratio */
+    height: 0;
+    position: relative;
+  }
+
+  .player > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.player-name {
+  margin: 0;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+/* Card styling */
+.card {
+  background-color: #2a2a2a;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  border: 1px solid #3a3a3a;
+}
+
+.card-header {
+  background-color: #2f2f2f;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.card-title {
+  margin: 0;
+  color: #f1f1f1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.agora-logo {
+  width: auto;
+  height: 30px;
+  object-fit: contain;
+  display: inline-block;
+}
+
+/* Tighter spacing inside cards */
+.card-body {
+  padding: 12px;
+}
+
+.card-header {
+  padding: 10px 12px;
+}
+
+.mb-3 {
+  margin-bottom: 8px !important;
+}
+
+/* Button styling */
+.button-group .btn {
+  margin-right: 8px;
+  white-space: nowrap;
+  line-height: 1;
+  font-size: clamp(10px, 1.1vw, 12px);
+}
+
+.button-group .btn:last-child {
+  margin-right: 0;
+}
+
+/* Keep all buttons readable in narrow layouts */
+.btn {
+  white-space: nowrap;
+  line-height: 1;
+  font-size: clamp(10px, 1.1vw, 12px);
+}
+
+/* Remote video layout */
+#remote-playerlist .col {
+  margin-bottom: 15px;
+}
+
+.faceswap-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #111;
+  border: 1px solid #2e2e2e;
+  border-radius: 4px;
+  color: #9a9a9a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  height: auto;
+}
+
+/* Align video blocks on the same horizontal line within cards */
+.video-section {
+  margin-top: 0;
+}
+
+.video-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 22px;
+  margin-bottom: 6px;
+}
+
+.video-header h6,
+.video-header .player-name {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.video-header .player-name {
+  color: #b0b0b0;
+  font-weight: normal;
+}
+
+.faceswap-label {
+  font-size: 12px;
+  color: #b0b0b0;
+  min-width: 72px;
+}
+
+.faceswap-playerlist .player-name {
+  display: none;
+}
+
+/* Inputs and alerts */
+.form-control {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  border: 1px solid #3a3a3a;
+}
+
+.form-control:focus {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border-color: #5c6bc0;
+  box-shadow: 0 0 0 0.2rem rgba(92, 107, 192, 0.25);
+}
+
+.form-text {
+  color: #b0b0b0;
+}
+
+.rtmp-info .form-text {
+  color: #ffffff;
+}
+
+/* Custom file input */
+.face-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.face-input-row .form-label {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.file-input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.file-input {
+  position: absolute;
+  left: -9999px;
+}
+
+.file-input-text {
+  color: #b0b0b0;
+  font-size: 12px;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alert {
+  border: 1px solid #3a3a3a;
+}
+
+/* Compact status alert */
+.alert {
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.alert small {
+  line-height: 1.2;
+}
+
+.faceswap-status-inline {
+  display: none;
+  align-items: center;
+  padding: 2px 6px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.2;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.faceswap-status-inline.alert {
+  display: inline-flex !important;
+}
+
+#success-alert, #success-alert-with-token {
+  display: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .player {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 640px) {
+  .player {
+    aspect-ratio: 16 / 9;
+  }
+}
